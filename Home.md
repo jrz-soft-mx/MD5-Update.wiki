@@ -1,14 +1,25 @@
-MD5 Update.
+# MD5-Update Files Dependences.
+MD5-Updae
+## Index.php
+<?php
+/*
+╔════════════════════════════════╗
+║   © JRZ Soft Mx | MD5 Update   ║
+╚════════════════════════════════╝
+*/
+$_dat = array();
+$_dir=new RecursiveDirectoryIterator(".");
+foreach (new RecursiveIteratorIterator($_dir) as $_itm) {
+	$_fil = str_replace(".".DIRECTORY_SEPARATOR, "", $_itm);
+	if(!is_dir($_fil) && $_fil != "index.php"){		
+		$_dat[]=array('StrFil' => "$_fil", 'StrMd5' => strtoupper(md5_file($_fil)), 'lonSiz' => filesize($_fil));
+	}
+}
+echo json_encode($_dat, JSON_UNESCAPED_UNICODE);
+?>
 
-Update all files in your application directory with (Libraries, Executables, etc). All file comparisons make with MD5 hash. No need configure FTP, Version App, only need website or public server with PHP.
-
-For use the library.
-Your need webserver with PHP for publish the files you want update on in update folder, in this folder your add index.php for make JSON with list of all files and directories in update folder with your md5 hash.
-
-For update your app:
-When your app start call the library will return bool. library get JSON file list from update folder, if any file doesn't exist o have distinct MD5 hash, will be added to download list, return true is download list not empy and false if is empty.
-
-C# Code For Update
+//C# Code For Update
+string strUrl = "http://yourdomain.com/app/";
 if (MD5Update.MD5Update.Check(strUrl, true))
 {
 Process.Start(AppDomain.CurrentDomain.BaseDirectory + @"updt.exe", AppDomain.CurrentDomain.FriendlyName + " " +     Process.GetCurrentProcess().ProcessName);
